@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>RadioMar España — Comunicaciones marítimas</title>
+<meta name="description" content="Guía práctica de llamadas radiotelefónicas marítimas en España: MAYDAY, PAN PAN, SECURITÉ y llamadas de rutina.">
+<meta name="theme-color" content="#1a5276">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RadioMar">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --azul:#1a5276; --azul-claro:#2980b9;
+  --gris-fondo:#f4f6f9; --gris-borde:#dce1e8; --blanco:#ffffff;
+  --texto:#2c3e50; --texto-sec:#5d6d7e;
+  --verde:#27ae60; --rojo:#c0392b; --naranja:#e67e22;
+  --radius:8px;
+  --nav-h:58px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5; -webkit-text-size-adjust:100%;
+  background:var(--gris-fondo); color:var(--texto);
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));
+}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--azul-claro); outline-offset:2px}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+
+/* ── Header ── */
+header{
+  background:var(--azul); color:#fff;
+  padding:0.8rem 1rem;
+  padding-top:calc(0.8rem + env(safe-area-inset-top,0px));
+  display:flex; align-items:center; gap:0.7rem;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  position:sticky; top:0; z-index:50;
+}
+@media all and (display-mode: standalone){
+  header{padding-top:calc(1cm + env(safe-area-inset-top,0px)) !important;
+    padding-left:calc(1rem + env(safe-area-inset-left,0px));
+    padding-right:calc(1rem + env(safe-area-inset-right,0px));}
+}
+header .back{
+  background:none;border:none;color:#fff;font-size:1.5rem;line-height:1;
+  padding:0.3rem 0.5rem;margin-left:-0.5rem;cursor:pointer;border-radius:var(--radius);
+  min-width:44px;min-height:44px;
+}
+header .back[hidden]{display:none}
+header h1{font-size:1.15rem;font-weight:600;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .sub{display:block;font-size:0.72rem;font-weight:400;opacity:0.8}
+header .info-btn{
+  margin-left:auto;background:rgba(255,255,255,0.15);border:none;color:#fff;
+  width:38px;height:38px;border-radius:50%;font-size:1.05rem;font-weight:700;cursor:pointer;flex:none;
+}
+
+.container{max-width:960px;margin:0 auto;padding:1rem}
+
+/* ── Home: prioridades ── */
+.prio-stack{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1rem}
+.prio{
+  border:none;border-radius:var(--radius);cursor:pointer;color:#fff;text-align:left;
+  padding:1rem 1.1rem;display:flex;align-items:center;gap:1rem;width:100%;
+  box-shadow:0 1px 4px rgba(0,0,0,0.12);
+  transition:transform .1s, box-shadow .2s;
+}
+.prio:active{transform:scale(0.985)}
+.prio .num{
+  flex:none;width:2.4rem;height:2.4rem;border-radius:50%;
+  background:rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:1.15rem;
+}
+.prio .tit{font-size:1.5rem;font-weight:800;letter-spacing:0.02em;line-height:1.15}
+.prio .des{font-size:0.82rem;opacity:0.92;font-weight:400;line-height:1.3;margin-top:0.15rem}
+.prio .chev{margin-left:auto;font-size:1.4rem;opacity:0.8}
+.prio-1{background:var(--rojo);padding:1.5rem 1.1rem}
+.prio-1 .tit{font-size:1.9rem}
+.prio-2{background:var(--naranja);padding:1.25rem 1.1rem}
+.prio-3{background:var(--azul-claro)}
+.prio-4{background:#5d6d7e}
+
+.phone-row{display:flex;gap:0.75rem;margin-bottom:1rem}
+.phone-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.1rem;
+  background:var(--blanco);border:2px solid var(--verde);color:var(--verde);
+  border-radius:var(--radius);padding:0.65rem;text-decoration:none;font-weight:700;font-size:1.05rem;
+}
+.phone-btn small{font-weight:500;font-size:0.7rem;color:var(--texto-sec)}
+.home-note{font-size:0.78rem;color:var(--texto-sec);text-align:center;margin:0.4rem 0 0}
+
+/* ── Listas de fichas (rutina) ── */
+.card{
+  background:var(--blanco);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:0.75rem;
+  box-shadow:0 1px 3px rgba(0,0,0,0.06);cursor:pointer;border-left:4px solid var(--azul-claro);
+  transition:box-shadow .2s, transform .1s;border-top:none;border-right:none;border-bottom:none;
+  width:100%;text-align:left;font-size:1rem;color:var(--texto);
+}
+.card:hover{box-shadow:0 3px 10px rgba(0,0,0,0.12);transform:translateY(-1px)}
+.card h3{margin:0 0 0.2rem;font-size:1rem;font-weight:700;color:var(--azul)}
+.card p{margin:0;font-size:0.85rem;color:var(--texto-sec)}
+
+/* ── Ficha ── */
+.ficha-band{
+  color:#fff;border-radius:var(--radius);padding:0.9rem 1.1rem;margin-bottom:1rem;
+  box-shadow:0 1px 4px rgba(0,0,0,0.12);
+}
+.ficha-band .senal{font-size:1.7rem;font-weight:800;letter-spacing:0.03em;line-height:1.1}
+.ficha-band .meta{font-size:0.8rem;opacity:0.93;margin-top:0.25rem}
+.badge{display:inline-block;padding:0.15rem 0.6rem;border-radius:12px;font-size:0.75rem;font-weight:600;margin-right:0.4rem}
+.badge-canal{background:rgba(255,255,255,0.22);color:#fff}
+
+.panel{background:var(--blanco);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:0 1px 4px rgba(0,0,0,0.08);margin-bottom:1rem}
+.panel h2{font-size:1.1rem;font-weight:700;color:var(--azul);margin:0 0 0.6rem}
+
+/* Teleprompter */
+.tp-tools{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem}
+.btn{padding:0.6rem 1.2rem;border:none;border-radius:var(--radius);font-size:0.95rem;cursor:pointer;font-weight:500;transition:background .2s}
+.btn-primary{background:var(--azul-claro);color:#fff}
+.btn-primary:hover{background:var(--azul)}
+.btn-secondary{background:var(--gris-borde);color:var(--texto)}
+.btn-secondary:hover{background:#c5ccd6}
+.btn-mini{padding:0.45rem 0.8rem;font-size:0.85rem}
+.gps-state{font-size:0.78rem;color:var(--texto-sec);margin:0 0 0.6rem}
+.gps-state.err{color:var(--rojo)}
+.chips{display:flex;gap:0.45rem;overflow-x:auto;padding-bottom:0.35rem;margin-bottom:0.6rem;-webkit-overflow-scrolling:touch}
+.chip{
+  flex:none;border:1.5px solid var(--gris-borde);background:var(--blanco);color:var(--texto);
+  border-radius:16px;padding:0.35rem 0.85rem;font-size:0.85rem;cursor:pointer;white-space:nowrap;
+}
+.chip.on{background:#eaf2f8;border-color:var(--azul-claro);color:var(--azul);font-weight:600}
+.tp{
+  font-size:1.35rem;line-height:1.65;font-weight:600;color:var(--texto);
+  background:#fffdf5;border:1px solid var(--gris-borde);border-radius:var(--radius);padding:1rem 1.1rem;
+  overflow-wrap:break-word;
+}
+.tp .senalw{font-weight:800}
+.tp .filled{color:var(--azul);border-bottom:2px solid #d6eaf8}
+.tp .hueco{color:#b9770e;background:#fdebd0;border-radius:4px;padding:0 0.25rem;font-weight:700}
+.tp-hint{font-size:0.78rem;color:var(--texto-sec);margin-top:0.6rem}
+
+/* Acordeones */
+details{background:var(--blanco);border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:0.6rem;overflow:hidden}
+details summary{
+  cursor:pointer;list-style:none;padding:0.85rem 1.1rem;font-weight:700;color:var(--azul);font-size:0.95rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"▾";margin-left:auto;color:var(--texto-sec);transition:transform .2s}
+details[open] summary::after{transform:rotate(180deg)}
+details .dbody{padding:0 1.1rem 1rem;font-size:0.9rem}
+details ul{margin:0.2rem 0;padding-left:1.15rem}
+details li{margin-bottom:0.35rem}
+details ol{margin:0.2rem 0;padding-left:1.15rem}
+.ejemplo{background:var(--gris-fondo);border-left:4px solid var(--azul-claro);border-radius:0 var(--radius) var(--radius) 0;padding:0.7rem 0.9rem;font-size:0.9rem;font-style:italic;white-space:pre-line}
+.avoid{border-left-color:var(--rojo)}
+.alerta{background:#fdebd0;color:#b9770e;border-radius:var(--radius);padding:0.7rem 0.9rem;font-size:0.85rem;margin-bottom:0.75rem;font-weight:500}
+
+/* ── Tablas ── */
+table{width:100%;border-collapse:collapse;font-size:0.85rem;background:var(--blanco)}
+th{background:var(--gris-fondo);text-align:left;padding:0.5rem 0.65rem;font-size:0.72rem;text-transform:uppercase;color:var(--texto-sec);letter-spacing:0.03em}
+td{padding:0.5rem 0.65rem;border-bottom:1px solid var(--gris-borde);vertical-align:top}
+td b.ch{color:var(--azul)}
+.search-box{width:100%;padding:0.6rem 0.75rem;border:1px solid var(--gris-borde);border-radius:var(--radius);font-size:0.95rem;background:var(--blanco);margin-bottom:0.75rem}
+.search-box:focus{outline:none;border-color:var(--azul-claro);box-shadow:0 0 0 3px rgba(41,128,185,0.15)}
+
+/* ── Formularios (ajustes) ── */
+.field{margin-bottom:0.9rem}
+.field label{display:block;font-size:0.75rem;font-weight:600;color:var(--texto-sec);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.25rem}
+.field input, .field select{width:100%;padding:0.55rem 0.7rem;border:1px solid var(--gris-borde);border-radius:var(--radius);font-size:1rem;background:var(--blanco)}
+.field input:focus{outline:none;border-color:var(--azul-claro);box-shadow:0 0 0 3px rgba(41,128,185,0.15)}
+.saved-msg{color:var(--verde);font-size:0.85rem;font-weight:600;margin-left:0.6rem}
+
+/* ── Checklist ── */
+.chk{display:flex;align-items:flex-start;gap:0.7rem;background:var(--blanco);border-radius:var(--radius);padding:0.8rem 1rem;margin-bottom:0.5rem;box-shadow:0 1px 3px rgba(0,0,0,0.05);cursor:pointer}
+.chk input{width:1.35rem;height:1.35rem;flex:none;margin-top:0.1rem;accent-color:var(--verde)}
+.chk span{font-size:0.92rem}
+.chk input:checked + span{color:var(--texto-sec);text-decoration:line-through}
+
+/* ── Alfabeto ── */
+.alfa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:0.5rem}
+.alfa{background:var(--blanco);border-radius:var(--radius);padding:0.5rem 0.6rem;box-shadow:0 1px 3px rgba(0,0,0,0.05);text-align:center}
+.alfa b{display:block;font-size:1.15rem;color:var(--azul)}
+.alfa span{font-size:0.85rem;color:var(--texto-sec)}
+
+/* ── Nav inferior ── */
+nav.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:var(--blanco);border-top:1px solid var(--gris-borde);
+  display:flex;height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+nav.tabbar button{
+  flex:1;background:none;border:none;cursor:pointer;color:var(--texto-sec);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:0.62rem;font-weight:600;padding-top:4px;
+}
+nav.tabbar button .ico{font-size:1.25rem;line-height:1}
+nav.tabbar button.on{color:var(--azul)}
+
+/* ── Modal ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:1000;padding:1rem}
+.modal-overlay[hidden]{display:none}
+.modal-box{background:var(--blanco);border-radius:var(--radius);max-width:440px;width:100%;padding:1.5rem;box-shadow:0 8px 30px rgba(0,0,0,0.2);max-height:85vh;overflow-y:auto}
+.modal-box h2{margin:0 0 0.6rem;font-size:1.15rem;color:var(--azul)}
+.modal-box p{font-size:0.87rem;margin:0 0 0.7rem}
+.modal-footer{display:flex;align-items:center;gap:0.4rem;border-top:1px solid var(--gris-borde);margin-top:1rem;padding-top:0.9rem;font-size:0.85rem;color:var(--texto-sec)}
+.modal-footer a{color:var(--azul-claro);font-weight:600;text-decoration:none}
+
+@media (max-width:600px){
+  header{padding:0.8rem 1rem}
+  .container{padding:0.85rem}
+}
+.section[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="back" id="backBtn" hidden aria-label="Volver">‹</button>
+  <h1 id="hTitle">RadioMar España<span class="sub" id="hSub">Comunicaciones marítimas VHF</span></h1>
+  <button class="info-btn" id="infoBtn" aria-label="Acerca de esta aplicación">i</button>
+</header>
+
+<main class="container" id="app" aria-live="polite"></main>
+
+<nav class="tabbar" aria-label="Navegación principal">
+  <button data-tab="home" class="on"><span class="ico">📡</span>Llamadas</button>
+  <button data-tab="canales"><span class="ico">📻</span>Canales</button>
+  <button data-tab="alfabeto"><span class="ico">🔤</span>Alfabeto</button>
+  <button data-tab="checklist"><span class="ico">✅</span>Checklist</button>
+  <button data-tab="ajustes"><span class="ico">⚙️</span>Mi barco</button>
+</nav>
+
+<div class="modal-overlay" id="infoModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <h2 id="infoTitle">Acerca de esta aplicación</h2>
+    <p><b>RadioMar España</b> es una guía práctica de las llamadas radiotelefónicas marítimas en aguas españolas, elaborada a partir de fuentes oficiales: Salvamento Marítimo (SASEMAR), Dirección General de la Marina Mercante, Reglamento de Radiocomunicaciones de la UIT, Convenio SOLAS (SMSSM/GMDSS), RD 1185/2006 y RD 339/2021.</p>
+    <p>Los datos se muestran con carácter exclusivamente informativo y pueden no estar actualizados. Esta herramienta es un apoyo formativo y <b>no sustituye al equipo VHF, a la formación reglada de radiocomunicaciones ni a la normativa vigente</b>, y no debe utilizarse como único criterio para la toma de decisiones. Los canales de trabajo locales de cada Centro de Coordinación de Salvamento deben verificarse en las publicaciones oficiales.</p>
+    <p>Los datos de su embarcación se guardan únicamente en este dispositivo.</p>
+    <p style="font-size:0.78rem;color:var(--texto-sec)">Contenido revisado: julio 2026 · v1.0</p>
+    <div class="modal-footer">
+      <span>Aplicación creada por</span>
+      <a href="https://www.linkedin.com/in/emilio-monte-boquet" target="_blank" rel="noopener">EMB</a>
+    </div>
+    <div style="text-align:right;margin-top:0.9rem">
+      <button class="btn btn-secondary" id="infoClose">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════ DATOS (del Manual de Comunicaciones Marítimas v1.0) ══════════════ */
+
+const FICHAS = {
+
+mayday: {
+  prioridad:1, color:"var(--rojo)", senal:"MAYDAY",
+  titulo:"SOCORRO — MAYDAY", pron:"pronunciado «medé», tres veces",
+  canal:"Voz: canal 16 VHF (25 W) · LSD: canal 70 (botón DISTRESS) · MF: 2.182 / 2.187,5 kHz",
+  cuando:[
+    "Peligro grave e inminente para la embarcación o para una persona, que exige auxilio inmediato.",
+    "Ejemplos: hundimiento o vía de agua incontrolable, incendio a bordo, abordaje con daños graves, zozobra, abandono del buque, persona con riesgo vital, hombre al agua no recuperable con medios propios.",
+    "Regla de oro (Salvamento Marítimo): ante la duda de poder permanecer a bordo con seguridad, dé la voz de alarma cuanto antes. Es mejor una falsa alarma bien cancelada que avisar tarde."
+  ],
+  cuando_no:[
+    "Avería, remolque o falta de combustible sin peligro inmediato para la vida → PAN PAN o llamada de rutina a Salvamento.",
+    "Consulta médica sin riesgo vital inmediato → consulta radiomédica (dentro de PAN PAN).",
+    "Nunca como prueba o broma: es infracción sancionable y desvía medios de salvamento."
+  ],
+  pasos:[
+    "Si tiene LSD y unos segundos: levante la tapa roja y MANTENGA PULSADO el botón DISTRESS ~5 segundos (si hay tiempo, seleccione antes la naturaleza del peligro en el menú). El equipo emite por canal 70 su MMSI, posición y hora, y repite la alerta cada ~4 min hasta recibir acuse.",
+    "El equipo conmuta solo al canal 16. NO confíe únicamente en la LSD: quienes la han recibido esperan escucharle.",
+    "En canal 16, a potencia máxima (25 W): emita la llamada y el mensaje MAYDAY por voz (plantilla de arriba). Hable despacio y claro.",
+    "Si no hay respuesta: compruebe alimentación, canal y potencia, y repita la llamada.",
+    "Permanezca a la escucha en el 16. El Centro de Salvamento controla el tráfico: siga sus instrucciones y comunique cualquier cambio (más agua, bengala lanzada, abandono a la balsa…)."
+  ],
+  campos:["peligro"],
+  chips:{label:"Naturaleza del peligro", opciones:["nos hundimos, vía de agua incontrolable","incendio a bordo","hemos sufrido un abordaje con daños graves","hombre al agua, no lo localizamos","abandonamos el buque","zozobra inminente"]},
+  plantilla:[
+    "«MAYDAY, MAYDAY, MAYDAY»",
+    "«AQUÍ {nombre}, {nombre}, {nombre}»",
+    "«MAYDAY {nombre}, MMSI {mmsi}»",
+    "«MI POSICIÓN ES {posicion}»",
+    "«{peligro}»",
+    "«SOLICITO AYUDA INMEDIATA»",
+    "«SOMOS {pob} PERSONAS A BORDO»",
+    "«{descripcion}»",
+    "«CAMBIO»  (y quede a la escucha)"
+  ],
+  ejemplo:"MAYDAY, MAYDAY, MAYDAY.\nAquí velero Estrella del Sur, Estrella del Sur, Estrella del Sur.\nMAYDAY Estrella del Sur, MMSI 224123456.\nMi posición es 39 grados 25 minutos Norte, 000 grados 10 minutos Este, 4 millas al este del puerto de Valencia.\nTenemos una vía de agua que no podemos controlar y nos estamos hundiendo.\nSolicito ayuda inmediata.\nSomos cuatro personas a bordo, velero de 11 metros de casco blanco.\nPreparamos la balsa salvavidas.\nCAMBIO.",
+  claves:[
+    "LA POSICIÓN ES EL DATO MÁS IMPORTANTE. Tenga el GPS a la vista; toda la tripulación debe saber leerlo y manejar la radio.",
+    "No apague la radio después de llamar: el CCS le pedirá más datos.",
+    "Lleve un VHF portátil además del fijo: sirve si falla la electricidad o la antena y puede llevarlo a la balsa.",
+    "El tráfico de socorro tiene prioridad absoluta: nadie puede interferirlo (señales SEELONCE MAYDAY = silencio; SEELONCE FEENEE = fin del socorro).",
+    "Complementos: radiobaliza EPIRB, bengalas rojas, humo naranja, teléfono 900 202 202 / 112 (el móvil nunca sustituye al VHF)."
+  ],
+  recibes:[
+    "Cese toda transmisión, anote hora, posición y datos, y escuche.",
+    "Deje unos instantes: en aguas españolas el CCS acusará recibo casi siempre de inmediato.",
+    "Si NADIE acusa recibo: hágalo usted («MAYDAY [buque en peligro ×3], AQUÍ [su nombre ×3], RECIBIDO MAYDAY») y retransmita con MAYDAY RELAY ×3 al CCS si es preciso (norma práctica: ~5 minutos sin acuse).",
+    "Todo buque en la zona tiene obligación de acudir si puede hacerlo sin peligro grave propio, siguiendo las instrucciones del centro coordinador.",
+    "Guarde silencio radio salvo que pueda aportar ayuda o información útil."
+  ],
+  extra:{titulo:"⚠️ Cancelar una falsa alerta",lineas:[
+    "No apague la radio. Cancele la alerta LSD según el manual del equipo (función «cancel»).",
+    "Por canal 16: «A TODAS LAS ESTACIONES (×3), AQUÍ [nombre ×3, MMSI], POSICIÓN […]. CANCELEN MI ALERTA DE SOCORRO DE LAS [hora UTC]. CAMBIO», y confirme al CCS que no necesita ayuda.",
+    "Cancelar es obligatorio: no hacerlo moviliza medios de salvamento y puede acarrear sanción."
+  ]}
+},
+
+panpan: {
+  prioridad:2, color:"var(--naranja)", senal:"PAN PAN",
+  titulo:"URGENCIA — PAN PAN", pron:"tres veces; prioridad sobre todo salvo el socorro",
+  canal:"Voz: canal 16 VHF · LSD: canal 70, menú «Llamada de urgencia» · MF: 2.182 kHz",
+  cuando:[
+    "Mensaje muy urgente sobre la seguridad de la embarcación o de una persona, SIN peligro grave e inminente para la vida.",
+    "Ejemplos: motor o gobierno averiados quedando a la deriva; vía de agua controlada con las bombas; hombre al agua a la vista con maniobra en curso; enfermo o herido que necesita asistencia o evacuación médica; aparejo en la hélice o desarboladura."
+  ],
+  cuando_no:[
+    "Riesgo vital inminente → MAYDAY.",
+    "Simple petición de remolque por comodidad o información de puerto → llamada de rutina al CCS o a la marina."
+  ],
+  pasos:[
+    "(Opcional, con LSD) Emita una llamada de urgencia por canal 70 eligiendo destinatario (todas las estaciones / área / estación concreta); el equipo indicará pasar al 16.",
+    "En canal 16, emita la llamada y el mensaje según la plantilla. En España lo habitual es dirigirla al CCS de Salvamento de la zona, o «a todas las estaciones».",
+    "Siga las instrucciones del CCS; normalmente le pasará a un canal de trabajo.",
+    "Cuando la situación se resuelva, comuníquelo («cancelamos nuestro PAN PAN de las [hora]»)."
+  ],
+  campos:["problema","asistencia"],
+  chips:{label:"Problema", opciones:["motor parado por avería, a la deriva","fallo de gobierno","vía de agua controlada con las bombas","enfermo / herido a bordo","aparejo en la hélice","desarboladura"]},
+  chips2:{label:"Asistencia solicitada", opciones:["solicitamos remolque o asistencia","solicitamos asistencia médica / consulta radiomédica","solicitamos evacuación médica"]},
+  plantilla:[
+    "«PAN PAN, PAN PAN, PAN PAN»",
+    "«SALVAMENTO MARÍTIMO, SALVAMENTO MARÍTIMO, SALVAMENTO MARÍTIMO»  (o «A TODAS LAS ESTACIONES ×3»)",
+    "«AQUÍ {nombre}, {nombre}, {nombre}, MMSI {mmsi}»",
+    "«MI POSICIÓN ES {posicion}»",
+    "«{problema}»  · no hay peligro inmediato para las personas",
+    "«{asistencia}»",
+    "«SOMOS {pob} PERSONAS A BORDO · {descripcion}»",
+    "«CAMBIO»"
+  ],
+  ejemplo:"PAN PAN, PAN PAN, PAN PAN.\nSalvamento Marítimo, Salvamento Marítimo, Salvamento Marítimo.\nAquí motora Garbí Dos, Garbí Dos, Garbí Dos, MMSI 225987654.\nPosición: 39 grados 20 minutos Norte, 000 grados 05 minutos Oeste, 2 millas al sureste del cabo de Cullera.\nTenemos el motor parado por avería y estamos a la deriva hacia la costa. No hay peligro inmediato para las personas.\nSolicitamos remolque o asistencia.\nSomos dos personas a bordo; motora blanca de 8 metros.\nCAMBIO.",
+  claves:[
+    "Si escucha un PAN PAN ajeno, no interfiera: tiene prioridad sobre todo excepto el socorro.",
+    "Si el mensaje es largo (p. ej. consulta médica), se pasa al canal de trabajo que indique la estación.",
+    "Una urgencia también se cancela cuando se resuelve, para liberar recursos.",
+    "Si la situación empeora hacia riesgo vital, eleve a MAYDAY sin dudar."
+  ],
+  recibes:[
+    "Cese el tráfico ordinario y escuche; no transmita salvo que pueda ayudar.",
+    "Si está cerca y puede asistir, ofrézcase al CCS que coordina."
+  ],
+  extra:{titulo:"🩺 Consulta radiomédica y evacuación (Centro Radio-Médico Español)",lineas:[
+    "El Centro Radio-Médico del Instituto Social de la Marina atiende gratis, 24 h/365, a cualquier embarcación, coordinado con Salvamento para evacuaciones.",
+    "Cómo: llame por canal 16 al CCS o estación costera pidiendo «consulta radiomédica»; le pasarán a un canal de trabajo con el médico. Si el caso es serio, encabece con PAN PAN (internacionalmente «PAN PAN MEDICAL»).",
+    "Tenga preparados: edad y filiación del paciente, síntomas y constantes, antecedentes y medicación, y el botiquín de a bordo (referencia: Guía Sanitaria a Bordo del ISM).",
+    "Si se indica evacuación, el CCS coordina helicóptero o embarcación y le dará instrucciones (rumbo/velocidad, cubierta despejada, no tocar el gancho del helicóptero hasta que toque agua o cubierta)."
+  ]}
+},
+
+securite: {
+  prioridad:3, color:"var(--azul-claro)", senal:"SECURITÉ",
+  titulo:"SEGURIDAD — SECURITÉ", pron:"pronunciado «securité», tres veces",
+  canal:"Anuncio en canal 16 (o LSD «Safety» por canal 70) → mensaje completo en un canal de trabajo",
+  cuando:[
+    "Aviso importante para la seguridad de la navegación o meteorológico.",
+    "Usted lo emite si observa: objeto peligroso a la deriva (contenedor, tronco, red, embarcación abandonada), baliza o luz apagada o fuera de posición, peligro no señalizado.",
+    "Usted lo recibe de Salvamento y estaciones costeras: boletines meteorológicos, radioavisos náuticos, avisos de temporal, ejercicios, regatas."
+  ],
+  cuando_no:[
+    "Peligro propio de su embarcación → MAYDAY o PAN PAN según gravedad.",
+    "No transmita el contenido completo por el 16: el 16 es solo para el anuncio."
+  ],
+  pasos:[
+    "Anuncio en canal 16: SECURITÉ ×3, «a todas las estaciones», identificación y canal de trabajo al que pasa.",
+    "Cambie al canal anunciado y transmita el mensaje completo, precedido de nuevo por SECURITÉ ×3: qué, dónde (coordenadas), cuándo, recomendación.",
+    "Informe también al CCS de Salvamento: lo difundirá oficialmente como radioaviso."
+  ],
+  campos:["aviso","canaltrabajo"],
+  chips:{label:"Tipo de aviso", opciones:["contenedor semisumergido a la deriva","tronco / objeto grande a la deriva","red o cabo a la deriva","embarcación abandonada a la deriva","baliza apagada o fuera de posición"]},
+  plantilla:[
+    "(EN CANAL 16)",
+    "«SECURITÉ, SECURITÉ, SECURITÉ»",
+    "«A TODAS LAS ESTACIONES, A TODAS LAS ESTACIONES, A TODAS LAS ESTACIONES»",
+    "«AQUÍ {nombre}, {nombre}, {nombre}»",
+    "«MENSAJE DE SEGURIDAD: PASO AL CANAL {canaltrabajo}»",
+    "«AQUÍ {nombre} — CAMBIO»",
+    "(EN EL CANAL DE TRABAJO)",
+    "«SECURITÉ, SECURITÉ, SECURITÉ — AQUÍ {nombre}»",
+    "«{aviso} EN POSICIÓN {posicion}, PELIGROSO PARA LA NAVEGACIÓN»",
+    "«AQUÍ {nombre} — TERMINADO»"
+  ],
+  ejemplo:"(Canal 16) SECURITÉ, SECURITÉ, SECURITÉ. A todas las estaciones (×3). Aquí velero Mistral, Mistral, Mistral. Mensaje de seguridad: paso al canal 72. Aquí Mistral. CAMBIO.\n(Canal 72) SECURITÉ, SECURITÉ, SECURITÉ. Aquí velero Mistral. Contenedor semisumergido a la deriva en posición 39 grados 30 minutos Norte, 000 grados 00 minutos, 5 millas al este de la bocana norte del puerto de Valencia, peligroso para la navegación. Aquí Mistral. TERMINADO.",
+  claves:[
+    "Sea preciso con la posición y la hora del peligro observado.",
+    "Los CCS anuncian en el 16 sus boletines y los emiten a horas fijas por sus canales de trabajo (varían por zona: consulte la relación oficial).",
+    "NAVTEX (518 kHz): avisos costeros y meteorológicos escritos, emitidos desde Tarifa, Coruña, Cabo de la Nao y Las Palmas.",
+    "Escuche el boletín antes de zarpar: un SECURITÉ puede cambiar su plan de navegación."
+  ],
+  recibes:[
+    "No interrumpa; copie el mensaje si le afecta a su derrota o a su plan."
+  ]
+},
+
+/* ── Rutina: subfichas ── */
+barco: {
+  prioridad:4, color:"#5d6d7e", senal:"BARCO-BARCO",
+  titulo:"Rutina · Llamada barco-barco", pron:"coordinar maniobras, quedadas, información",
+  canal:"Directo en 72 o 77 (solo embarcaciones), 08 o 09. Canal 16 solo para el primer contacto (<1 min) si no hay canal acordado",
+  cuando:["Coordinar con otra embarcación: fondeos, maniobras, avisos entre barcos de una flotilla."],
+  cuando_no:["Charla social por el 16 (prohibido).","Conversaciones largas: mejor teléfono si hay cobertura."],
+  pasos:[
+    "Llame por el canal acordado (72/77/08/09) o, si no lo hay, por el 16, de forma breve.",
+    "Quien responde propone canal de trabajo; confírmelo repitiéndolo.",
+    "Ambos cambian de canal; escuche antes de hablar por si está ocupado.",
+    "Conversación mínima imprescindible; cierre con «TERMINADO».",
+    "Si no contestan: espere al menos 2 minutos antes de repetir (tras 3 intentos, un tiempo prudencial)."
+  ],
+  campos:["destino","canaltrabajo"],
+  plantilla:[
+    "«{destino}, {destino}»",
+    "«AQUÍ {nombre}, {nombre} — CAMBIO»",
+    "— «{nombre}, AQUÍ {destino}. PASE AL CANAL {canaltrabajo}. CAMBIO»",
+    "«RECIBIDO, CANAL {canaltrabajo}. AQUÍ {nombre}. CAMBIO»",
+    "(ambos cambian de canal y hablan; al acabar:)",
+    "«AQUÍ {nombre} — TERMINADO»"
+  ],
+  ejemplo:"(Canal 16) Albatros, Albatros. Aquí Gaviota, Gaviota. CAMBIO.\n— Gaviota, aquí Albatros. Pase al canal 72. CAMBIO.\n— Recibido, canal 72. Aquí Gaviota. CAMBIO.\n(Canal 72) Albatros, aquí Gaviota. ¿Confirmáis fondeo en la cala a las 14:00? CAMBIO. …\n— Aquí Albatros. TERMINADO.",
+  claves:[
+    "Con buena propagación basta decir cada nombre 1-2 veces (3 es el máximo).",
+    "Identifíquese al inicio y al final de la comunicación.",
+    "Baja potencia (1 W) si el otro barco está cerca."
+  ],
+  recibes:["Responda indicando canal de trabajo y continúe allí la conversación."]
+},
+
+salvamento: {
+  prioridad:4, color:"#5d6d7e", senal:"CCS / COSTERA",
+  titulo:"Rutina · Salvamento Marítimo o estación costera (no emergencia)", pron:"planes de navegación, meteo, incidencias menores",
+  canal:"Primer contacto en canal 16 (o llamada LSD individual al MMSI del CCS); el CCS le pasa a su canal de trabajo",
+  cuando:["Comunicar un plan de navegación, pedir el último boletín, notificar una incidencia menor o hacer seguimiento de una avería ya comunicada."],
+  cuando_no:["Emergencias → MAYDAY / PAN PAN.","No use el canal de trabajo del CCS sin haber establecido contacto antes."],
+  pasos:[
+    "Llame en canal 16 al CCS de su zona («Salvamento Marítimo [ciudad]»).",
+    "El CCS le indicará su canal de trabajo; confírmelo y cambie.",
+    "Transmita su mensaje de forma breve y ordenada; deje un teléfono de contacto si se lo piden.",
+    "Cierre con «TERMINADO». Los CCS atienden 24 h."
+  ],
+  campos:["ccs","mensaje"],
+  plantilla:[
+    "«SALVAMENTO MARÍTIMO {ccs}, SALVAMENTO MARÍTIMO {ccs}»",
+    "«AQUÍ {nombre}, {nombre} — CAMBIO»",
+    "— «{nombre}, AQUÍ SALVAMENTO MARÍTIMO {ccs}. PASE AL CANAL [XX]. CAMBIO»",
+    "«CANAL [XX], RECIBIDO. AQUÍ {nombre}»",
+    "(en el canal de trabajo)",
+    "«SALVAMENTO {ccs}, AQUÍ {nombre}: {mensaje}. CAMBIO»"
+  ],
+  ejemplo:"(Canal 16) Salvamento Marítimo Valencia, Salvamento Marítimo Valencia. Aquí velero Tramuntana, Tramuntana. CAMBIO.\n— Tramuntana, aquí Salvamento Marítimo Valencia. Pase al canal 10. CAMBIO.\n— Canal 10, recibido. Aquí Tramuntana.\n(Canal 10) Salvamento Valencia, aquí Tramuntana: salimos de la Marina de Valencia hacia Denia con cuatro personas a bordo, llegada estimada 19:00. Solicito último boletín de la zona. CAMBIO.",
+  claves:[
+    "El canal de trabajo de cada CCS varía por zona: verifíquelo en las publicaciones oficiales de Salvamento Marítimo.",
+    "Comunicar el plan de navegación (o registrarlo en la app SafeTRX) facilita el rescate si algo falla."
+  ],
+  recibes:["No aplica: es usted quien llama; siga las instrucciones del CCS."]
+},
+
+puerto: {
+  prioridad:4, color:"#5d6d7e", senal:"CANAL 09",
+  titulo:"Rutina · Puerto deportivo / club náutico", pron:"amarre, entrada, combustible, marinería",
+  canal:"Canal 09 (internacional de puertos deportivos) · baja potencia 1 W · confirme el canal en la guía del puerto",
+  cuando:["Solicitar amarre o instrucciones de entrada, avisar de llegada, pedir combustible o marinería."],
+  cuando_no:["Llamar al puerto por el canal 16 si escucha el 09 (lo habitual en España)."],
+  pasos:[
+    "Llame con 15-30 minutos de antelación por el canal 09, en baja potencia.",
+    "Tenga a mano: eslora, calado y nombre de la embarcación.",
+    "Copie y repita las instrucciones recibidas (pantalán, bocana, marinero).",
+    "Cierre con «TERMINADO»."
+  ],
+  campos:["marina","eslora","calado"],
+  plantilla:[
+    "«{marina}, {marina}»",
+    "«AQUÍ {nombre}, {nombre} — CAMBIO»",
+    "— «{nombre}, AQUÍ {marina}. ADELANTE. CAMBIO»",
+    "«BUENAS TARDES. {descripcion}, ESLORA {eslora}, CALADO {calado}. SOLICITO AMARRE PARA ESTA NOCHE. LLEGADA ESTIMADA EN [XX] MINUTOS. CAMBIO»",
+    "(copie las instrucciones y repítalas)",
+    "«[PANTALÁN/INSTRUCCIÓN], RECIBIDO. MUCHAS GRACIAS. AQUÍ {nombre}. TERMINADO»"
+  ],
+  ejemplo:"(Canal 09) Marina de Denia, Marina de Denia. Aquí velero Tramuntana, Tramuntana. CAMBIO.\n— Tramuntana, aquí Marina de Denia. Adelante. CAMBIO.\n— Buenas tardes. Velero de 12 metros y 2,1 de calado, solicito amarre para esta noche. Llegada estimada en 30 minutos. CAMBIO.\n— Recibido. Amarre en pantalán 4, punta norte; un marinero le esperará. Proceda dejando la verde por babor. CAMBIO.\n— Pantalán 4 punta norte, recibido. Muchas gracias. Aquí Tramuntana. TERMINADO.",
+  claves:["Baja potencia para no interferir a puertos vecinos.","Repita siempre el amarre asignado para confirmar que lo copió bien."],
+  recibes:["No aplica."]
+},
+
+mercante: {
+  prioridad:4, color:"#5d6d7e", senal:"CANAL 13",
+  titulo:"Rutina · Puertos y buques mercantes (puente a puente)", pron:"aclarar intenciones; seguridad de la navegación",
+  canal:"Canal 13 (seguridad puente a puente, mundial, 1 W) · canales 12/14: servicio de puerto y practicaje según puerto",
+  cuando:["Aclarar intenciones con un mercante en zonas de tráfico o al cruzar una bocana; escuchar el canal de servicio del puerto en aguas portuarias."],
+  cuando_no:["La radio NO sustituye al Reglamento de Abordajes (RIPA): las maniobras se rigen por el RIPA; la radio solo aclara.","No interfiera al practicaje."],
+  pasos:[
+    "Identifique al buque de la forma más inequívoca posible (posición, rumbo, nombre si lo conoce por AIS).",
+    "Llame por canal 13 en baja potencia; exprese su intención con claridad y pida confirmación.",
+    "En puerto, escuche el canal de servicio publicado por la Autoridad Portuaria (habitualmente 12 o 14)."
+  ],
+  campos:["buque","intencion"],
+  plantilla:[
+    "«{buque}, {buque}»",
+    "«AQUÍ {nombre} POR SU [AMURA/ALETA…]»",
+    "«{intencion}; CONFIRME QUE ME TIENE A LA VISTA. CAMBIO»"
+  ],
+  ejemplo:"(Canal 13, baja potencia) Buque mercante en posición 39-28 Norte 000-18 Oeste rumbo sur, buque mercante rumbo sur a la altura de la bocana. Aquí velero Tramuntana por su amura de estribor. Voy a cruzar su proa a más de una milla; confirme que me tiene a la vista. CAMBIO.",
+  claves:["Con AIS es mucho más fácil llamar por el nombre del buque.","Si no hay respuesta, actúe según el RIPA y manténgase claro del tráfico."],
+  recibes:["Responda, confirme el avistamiento y la maniobra acordada."]
+},
+
+radiocheck: {
+  prioridad:4, color:"#5d6d7e", senal:"RADIO CHECK",
+  titulo:"Rutina · Prueba de radio (comprobación)", pron:"antes de zarpar y tras cualquier reparación",
+  canal:"Un canal de trabajo (09, 72…) o el del CCS/estación costera. Evite el canal 16; JAMÁS pruebe con el botón DISTRESS",
+  cuando:["Comprobar el funcionamiento del equipo y la calidad de la señal antes de salir a la mar."],
+  cuando_no:["Pruebas por el canal 16 habiendo alternativa.","Nunca, bajo ningún concepto, probar el botón rojo DISTRESS."],
+  pasos:[
+    "Elija un canal de trabajo y una estación que escuche (marina, otro barco, CCS).",
+    "Solicite «comprobación de radio»; le responderán con la escala de legibilidad 1-5.",
+    "Con «legibilidad 5» o «fuerte y claro», su equipo está correcto. Una sola prueba basta.",
+    "Alternativa silenciosa: «test call» LSD a otro MMSI (acuse digital automático)."
+  ],
+  campos:["destino"],
+  plantilla:[
+    "«{destino}, AQUÍ {nombre}, {nombre}»",
+    "«SOLICITO COMPROBACIÓN DE RADIO — CAMBIO»",
+    "— «{nombre}, AQUÍ {destino}. LE RECIBO FUERTE Y CLARO (LEGIBILIDAD 5). CAMBIO»",
+    "«RECIBIDO, GRACIAS. AQUÍ {nombre}. TERMINADO»"
+  ],
+  ejemplo:"(Canal 09) Marina de Valencia, aquí Gaviota, Gaviota. Solicito comprobación de radio. CAMBIO.\n— Gaviota, aquí Marina de Valencia. Le recibo fuerte y claro (legibilidad 5). CAMBIO.\n— Recibido, gracias. Aquí Gaviota. TERMINADO.",
+  claves:["Escala de legibilidad: 1 ilegible · 2 a ratos · 3 con dificultad · 4 legible · 5 perfectamente legible."],
+  recibes:["Responda indicando la legibilidad con la escala 1-5."]
+}
+};
+
+const RUTINA_LIST = [
+  {id:"barco", t:"Barco ⇄ barco", d:"Coordinar con otras embarcaciones · canales 72/77/08/09"},
+  {id:"salvamento", t:"Salvamento Marítimo / estación costera", d:"Plan de navegación, meteo, incidencias · 16 → canal de trabajo"},
+  {id:"puerto", t:"Puerto deportivo / club náutico", d:"Amarre y llegada · canal 09, baja potencia"},
+  {id:"mercante", t:"Buques mercantes y puerto", d:"Aclarar intenciones puente a puente · canal 13"},
+  {id:"radiocheck", t:"Prueba de radio (radio check)", d:"Antes de zarpar · nunca en el 16 ni con DISTRESS"}
+];
+
+const CANALES = [
+  ["16","156,800","Socorro, urgencia, seguridad y llamada. Escucha obligatoria. Llamadas < 1 min"],
+  ["70","156,525","Exclusivo LSD/DSC (digital). Prohibida la voz"],
+  ["06","156,300","SAR barco-aeronave; barco-barco"],
+  ["08","156,400","Barco-barco"],
+  ["09","156,450","Puertos deportivos y clubes; embarcaciones de recreo"],
+  ["10","156,500","Seguridad / coordinación (Salvamento según zona)"],
+  ["12","156,600","Operaciones portuarias"],
+  ["13","156,650","Seguridad de la navegación puente a puente (1 W)"],
+  ["14","156,700","Operaciones portuarias / practicaje"],
+  ["67","156,375","Coordinación SAR (según zona)"],
+  ["72","156,625","Barco-barco (solo embarcaciones)"],
+  ["75 / 76","156,775 / 156,825","Restringidos (junto al 16): 1 W, solo navegación"],
+  ["77","156,875","Barco-barco (solo embarcaciones)"],
+  ["87B / 88B","161,975 / 162,025","AIS 1 y 2 (datos, no voz)"],
+  ["21-28, 60-66, 78-86","dúplex","Estaciones costeras: boletines, radioavisos, radiomédica, tráfico"],
+  ["MF 2.182 kHz","onda media","Voz: socorro y llamada"],
+  ["MF 2.187,5 kHz","onda media","LSD/DSC de socorro"]
+];
+
+const ALFABETO = [["A","Alfa"],["B","Bravo"],["C","Charlie"],["D","Delta"],["E","Echo"],["F","Foxtrot"],["G","Golf"],["H","Hotel"],["I","India"],["J","Juliett"],["K","Kilo"],["L","Lima"],["M","Mike"],["N","November"],["O","Oscar"],["P","Papa"],["Q","Quebec"],["R","Romeo"],["S","Sierra"],["T","Tango"],["U","Uniform"],["V","Victor"],["W","Whiskey"],["X","X-ray"],["Y","Yankee"],["Z","Zulu"]];
+const NUMERALES = [["0","ziro"],["1","uan"],["2","tu"],["3","tri"],["4","fouer"],["5","faif"],["6","six"],["7","seven"],["8","eit"],["9","nainer"],[",","désimal"]];
+
+const CHECKLIST = [
+  "Escucha del canal 16 activada y volumen/squelch ajustados",
+  "Prueba de radio hecha (canal de trabajo, nunca el 16 ni el DISTRESS)",
+  "GPS conectado al VHF-LSD y posición visible",
+  "MMSI programado y datos del barco guardados en «Mi barco»",
+  "VHF portátil cargado a bordo",
+  "Boletín meteorológico escuchado (VHF/NAVTEX) antes de zarpar",
+  "Toda la tripulación sabe usar la radio y leer la posición del GPS",
+  "Plan de navegación comunicado (CCS o app SafeTRX) si procede",
+  "Licencia de Estación de Barco y documentación al día",
+  "Teléfonos de emergencia a mano: 900 202 202 y 112 (complemento, no sustituto del VHF)"
+];
+
+/* ══════════════ LÓGICA ══════════════ */
+
+/* Almacenamiento seguro: usa localStorage si está disponible (PWA instalada);
+   si no (p. ej. vista previa embebida), cae a memoria para no romper la app. */
+const store = {
+  mem:{},
+  get(k){ try{ const v=localStorage.getItem(k); return v!==null? v : (k in this.mem? this.mem[k]:null);}catch(e){ return k in this.mem? this.mem[k]:null; } },
+  set(k,v){ this.mem[k]=v; try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ delete this.mem[k]; try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+const state = {
+  view:"home", ficha:null,
+  pos:null, posTxt:null, posErr:null,
+  tpScale: parseFloat(store.get("tpScale")||"1"),
+  sel:{}   // selecciones de chips por ficha
+};
+
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function ajustes(){
+  return {
+    nombre: store.get("nombre")||"", mmsi: store.get("mmsi")||"",
+    indicativo: store.get("indicativo")||"", descripcion: store.get("descripcion")||"",
+    pob: store.get("pob")||"", eslora: store.get("eslora")||"", calado: store.get("calado")||""
+  };
+}
+
+/* ── Posición GPS ── */
+function fmtCoord(v, latlon){
+  const hem = latlon==="lat" ? (v>=0?"NORTE":"SUR") : (v>=0?"ESTE":"OESTE");
+  const a = Math.abs(v);
+  const deg = Math.floor(a);
+  const min = ((a-deg)*60).toFixed(1).replace(".",",");
+  const degS = latlon==="lat" ? String(deg).padStart(2,"0") : String(deg).padStart(3,"0");
+  return degS+" GRADOS "+min+" MINUTOS "+hem;
+}
+function pedirGPS(){
+  state.posErr=null; state.posTxt="Obteniendo posición…"; refreshGpsUI();
+  if(!navigator.geolocation){ state.posErr="Este dispositivo no ofrece geolocalización."; state.posTxt=null; refreshGpsUI(); return; }
+  navigator.geolocation.getCurrentPosition(p=>{
+    state.pos = fmtCoord(p.coords.latitude,"lat")+", "+fmtCoord(p.coords.longitude,"lon");
+    const d=new Date();
+    state.posTxt = "Posición GPS del móvil · "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" (±"+Math.round(p.coords.accuracy)+" m)";
+    state.posErr=null; render();
+  }, err=>{
+    state.posErr="No se pudo obtener el GPS ("+err.message+"). Lea la posición de su plóter/GPS de a bordo y dígala en grados y minutos.";
+    state.posTxt=null; render();
+  }, {enableHighAccuracy:true, timeout:12000, maximumAge:30000});
+}
+function refreshGpsUI(){ const el=$("#gpsState"); if(el){ el.textContent = state.posErr||state.posTxt||""; el.className="gps-state"+(state.posErr?" err":""); } }
+
+/* ── Render de la plantilla (teleprompter) ── */
+function fillLine(line, f){
+  const a = ajustes();
+  const sel = state.sel[state.ficha]||{};
+  const vals = {
+    nombre: a.nombre, mmsi: a.mmsi, indicativo: a.indicativo,
+    descripcion: a.descripcion, pob: a.pob, eslora:a.eslora, calado:a.calado,
+    posicion: state.pos,
+    peligro: sel.chips, problema: sel.chips, aviso: sel.chips,
+    asistencia: sel.chips2,
+    destino: sel.destino, canaltrabajo: sel.canaltrabajo, ccs: sel.ccs,
+    mensaje: sel.mensaje, marina: sel.marina, buque: sel.buque, intencion: sel.intencion
+  };
+  const NOMBRES = {nombre:"nombre del barco", mmsi:"MMSI", posicion:"POSICIÓN — pulse 📍", peligro:"naturaleza del peligro",
+    problema:"problema", asistencia:"asistencia solicitada", aviso:"peligro observado", pob:"n.º", descripcion:"tipo/eslora/color",
+    destino:"estación llamada", canaltrabajo:"canal", ccs:"CCS de su zona", mensaje:"su mensaje", marina:"nombre del puerto",
+    eslora:"eslora", calado:"calado", buque:"identificación del buque", intencion:"su intención", indicativo:"indicativo"};
+  return esc(line).replace(/\{(\w+)\}/g, (m,k)=>{
+    const v = vals[k];
+    if(v && String(v).trim()) return '<span class="filled">'+esc(v)+'</span>';
+    return '<span class="hueco">['+(NOMBRES[k]||k)+']</span>';
+  });
+}
+
+/* ══════════════ VISTAS ══════════════ */
+
+function vHome(){
+  setHeader("RadioMar España","Comunicaciones marítimas VHF",false);
+  app.innerHTML = `
+    <div class="phone-row">
+      <a class="phone-btn" href="tel:900202202">☎ 900 202 202<small>Salvamento Marítimo · 24 h</small></a>
+      <a class="phone-btn" href="tel:112">☎ 112<small>Emergencias</small></a>
+    </div>
+    <div class="prio-stack">
+      <button class="prio prio-1" data-go="mayday">
+        <span class="num">1</span>
+        <span><span class="tit">SOCORRO<br>MAYDAY</span><span class="des">Peligro grave e inminente para la vida o el barco</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="prio prio-2" data-go="panpan">
+        <span class="num">2</span>
+        <span><span class="tit">URGENCIA · PAN PAN</span><span class="des">Problema serio sin peligro inmediato para la vida</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="prio prio-3" data-go="securite">
+        <span class="num">3</span>
+        <span><span class="tit">SEGURIDAD · SECURITÉ</span><span class="des">Avisos a la navegación y meteorológicos</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="prio prio-4" data-go="rutina">
+        <span class="num">4</span>
+        <span><span class="tit">RUTINA</span><span class="des">Barco-barco · Salvamento · puertos · prueba de radio</span></span>
+        <span class="chev">›</span>
+      </button>
+    </div>
+    <p class="home-note">Canal 16: socorro, urgencia, seguridad y llamada · escucha obligatoria.<br>Ante la duda entre MAYDAY y PAN PAN, no pierda tiempo: dé la voz de alarma.</p>`;
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ const g=b.dataset.go; if(g==="rutina"){go("rutina");} else {go("ficha",g);} });
+}
+
+function vRutina(){
+  setHeader("Llamadas de rutina","Contacto breve → canal de trabajo",true);
+  app.innerHTML = `<div class="alerta">Regla general: contacto inicial breve (en el canal previsto, o en el 16 &lt;1 min si no hay otro) y paso inmediato a un canal de trabajo.</div>` +
+    RUTINA_LIST.map(r=>`<button class="card" data-go="${r.id}"><h3>${r.t}</h3><p>${r.d}</p></button>`).join("");
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go("ficha",b.dataset.go));
+}
+
+function vFicha(id){
+  const f = FICHAS[id];
+  setHeader(f.titulo, f.pron, true);
+  const sel = state.sel[id] || (state.sel[id]={});
+  const needsPos = f.plantilla.some(l=>l.includes("{posicion}"));
+  const scale = state.tpScale;
+
+  let chipsHTML = "";
+  if(f.chips){
+    chipsHTML += `<div class="chips" role="group" aria-label="${esc(f.chips.label)}">` +
+      f.chips.opciones.map(o=>`<button class="chip ${sel.chips===o?"on":""}" data-chip="chips" data-v="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
+  }
+  if(f.chips2){
+    chipsHTML += `<div class="chips" role="group" aria-label="${esc(f.chips2.label)}">` +
+      f.chips2.opciones.map(o=>`<button class="chip ${sel.chips2===o?"on":""}" data-chip="chips2" data-v="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
+  }
+
+  const a = ajustes();
+  const faltanDatos = !a.nombre || !a.mmsi;
+
+  app.innerHTML = `
+    <div class="ficha-band" style="background:${f.color}">
+      <div class="senal">${f.senal}${f.prioridad<=2?" ×3":""}</div>
+      <div class="meta"><span class="badge badge-canal">Prioridad ${f.prioridad}</span>${esc(f.canal)}</div>
+    </div>
+
+    ${f.prioridad<=2 ? `<div class="phone-row">
+      <a class="phone-btn" href="tel:900202202">☎ 900 202 202<small>Salvamento · 24 h</small></a>
+      <a class="phone-btn" href="tel:112">☎ 112<small>Emergencias</small></a>
+    </div>`:""}
+
+    <div class="panel">
+      <h2>📖 Léalo por la radio</h2>
+      ${faltanDatos?`<div class="alerta">Complete el nombre y MMSI de su barco en «Mi barco» para que la plantilla se rellene sola.</div>`:""}
+      <div class="tp-tools">
+        ${needsPos?`<button class="btn btn-primary btn-mini" id="gpsBtn">📍 Posición GPS</button>`:""}
+        <button class="btn btn-secondary btn-mini" id="fMinus" aria-label="Reducir letra">A−</button>
+        <button class="btn btn-secondary btn-mini" id="fPlus" aria-label="Aumentar letra">A+</button>
+      </div>
+      ${needsPos?`<p class="gps-state ${state.posErr?"err":""}" id="gpsState">${esc(state.posErr||state.posTxt||"Pulse 📍 para insertar su posición (o léala de su GPS de a bordo).")}</p>`:""}
+      ${chipsHTML}
+      <div class="tp" id="tp" style="font-size:${(1.35*scale).toFixed(2)}rem">
+        ${f.plantilla.map(l=>{
+          if(l.startsWith("(")) return `<div style="font-size:0.7em;color:var(--texto-sec);font-weight:600;margin-top:0.4em">${esc(l)}</div>`;
+          return `<div>${fillLine(l)}</div>`;
+        }).join("")}
+      </div>
+      <p class="tp-hint">Pulse el PTT, espere un segundo, hable despacio y claro, y suelte el PTT para escuchar. Los huecos <span class="hueco">[naranja]</span> debe decirlos usted.</p>
+    </div>
+
+    ${f.extra?`<details style="border-left:4px solid ${f.color}"><summary>${esc(f.extra.titulo)}</summary><div class="dbody"><ul>${f.extra.lineas.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div></details>`:""}
+
+    <details ${f.prioridad>=3?"open":""}><summary>✅ Cuándo usar esta llamada</summary><div class="dbody"><ul>${f.cuando.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div></details>
+    <details><summary>🚫 Cuándo NO usarla</summary><div class="dbody"><ul>${f.cuando_no.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div></details>
+    <details><summary>🧭 Procedimiento paso a paso</summary><div class="dbody"><ol>${f.pasos.map(l=>`<li>${esc(l)}</li>`).join("")}</ol></div></details>
+    <details><summary>🎧 Ejemplo real completo</summary><div class="dbody"><div class="ejemplo">${esc(f.ejemplo)}</div></div></details>
+    <details><summary>🔑 Claves y errores frecuentes</summary><div class="dbody"><ul>${f.claves.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div></details>
+    <details><summary>👂 Si la escucha / recibe usted</summary><div class="dbody"><ul>${f.recibes.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div></details>
+  `;
+
+  const gps=$("#gpsBtn"); if(gps) gps.onclick=pedirGPS;
+  $("#fMinus").onclick=()=>{ state.tpScale=Math.max(0.8, state.tpScale-0.12); store.set("tpScale",state.tpScale); render(); };
+  $("#fPlus").onclick =()=>{ state.tpScale=Math.min(1.8, state.tpScale+0.12); store.set("tpScale",state.tpScale); render(); };
+  app.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+    const k=c.dataset.chip; sel[k] = (sel[k]===c.dataset.v)? null : c.dataset.v; render();
+  });
+  if(needsPos && !state.pos && f.prioridad===1) pedirGPS();  /* en socorro, pedir GPS automáticamente */
+}
+
+function vCanales(){
+  setHeader("Canales VHF","Uso de referencia en España",true);
+  app.innerHTML = `
+    <input class="search-box" id="q" type="search" placeholder="Buscar canal o uso (p. ej. 16, puerto, barco)…" aria-label="Buscar canal">
+    <div class="panel" style="padding:0;overflow:hidden">
+      <table><thead><tr><th>Canal</th><th>MHz</th><th>Uso</th></tr></thead>
+      <tbody id="tb">${CANALES.map(c=>`<tr><td><b class="ch">${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("")}</tbody></table>
+    </div>
+    <p class="home-note">Los canales de trabajo concretos de cada CCS de Salvamento y estación costera varían por zona: verifíquelos en las publicaciones oficiales.</p>`;
+  $("#q").oninput=e=>{
+    const q=e.target.value.toLowerCase();
+    $("#tb").innerHTML = CANALES.filter(c=>c.join(" ").toLowerCase().includes(q))
+      .map(c=>`<tr><td><b class="ch">${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("") || `<tr><td colspan="3" style="text-align:center;color:var(--texto-sec);padding:2rem">Sin resultados</td></tr>`;
+  };
+}
+
+function vAlfabeto(){
+  setHeader("Alfabeto fonético","OACI / UIT · para deletrear por radio",true);
+  app.innerHTML = `
+    <div class="panel"><h2>Letras</h2><div class="alfa-grid">${ALFABETO.map(a=>`<div class="alfa"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("")}</div></div>
+    <div class="panel"><h2>Numerales</h2><div class="alfa-grid">${NUMERALES.map(a=>`<div class="alfa"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("")}</div>
+    <p style="font-size:0.85rem;color:var(--texto-sec);margin:0.8rem 0 0">En español, pronuncie los números cifra a cifra: «tres nueve grados dos cinco minutos Norte».</p></div>`;
+}
+
+function vChecklist(){
+  setHeader("Checklist pre-zarpada","Radio y seguridad de comunicaciones",true);
+  const done = JSON.parse(store.get("chk")||"[]");
+  app.innerHTML = CHECKLIST.map((c,i)=>`
+    <label class="chk"><input type="checkbox" data-i="${i}" ${done.includes(i)?"checked":""}><span>${esc(c)}</span></label>`).join("") +
+    `<div style="text-align:center;margin-top:0.8rem"><button class="btn btn-secondary" id="resetChk">Reiniciar checklist</button></div>`;
+  app.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.onchange=()=>{
+    const d = Array.from(app.querySelectorAll("input:checked")).map(x=>+x.dataset.i);
+    store.set("chk", JSON.stringify(d));
+  });
+  $("#resetChk").onclick=()=>{ store.set("chk","[]"); render(); };
+}
+
+function vAjustes(){
+  setHeader("Mi barco","Datos para autocompletar las plantillas",true);
+  const a = ajustes();
+  const F = [
+    ["nombre","Nombre de la embarcación","Estrella del Sur"],
+    ["mmsi","MMSI (9 cifras, España 224/225…)","224123456"],
+    ["indicativo","Indicativo de llamada (opcional)","EA1234"],
+    ["descripcion","Descripción (tipo, eslora, color)","velero de 11 metros, casco blanco"],
+    ["pob","Personas a bordo habituales","4"],
+    ["eslora","Eslora (para puertos)","11 metros"],
+    ["calado","Calado (para puertos)","1,9 metros"]
+  ];
+  app.innerHTML = `<div class="panel"><h2>Datos de la embarcación</h2>
+    ${F.map(f=>`<div class="field"><label for="in_${f[0]}">${f[1]}</label><input id="in_${f[0]}" value="${esc(a[f[0]]||"")}" placeholder="${f[2]}" autocomplete="off"></div>`).join("")}
+    <button class="btn btn-primary" id="saveBtn">Guardar</button><span class="saved-msg" id="savedMsg" hidden>✓ Guardado</span>
+    <p style="font-size:0.78rem;color:var(--texto-sec);margin-top:0.9rem">Estos datos se guardan solo en este dispositivo y sirven para rellenar automáticamente las plantillas de llamada. Manténgalos al día: en una emergencia no habrá tiempo de escribir.</p>
+  </div>`;
+  $("#saveBtn").onclick=()=>{
+    F.forEach(f=>store.set(f[0], $("#in_"+f[0]).value.trim()));
+    const m=$("#savedMsg"); m.hidden=false; setTimeout(()=>m.hidden=true,2000);
+  };
+}
+
+/* ══════════════ Navegación ══════════════ */
+function setHeader(t, sub, back){
+  $("#hTitle").innerHTML = esc(t)+'<span class="sub">'+esc(sub||"")+'</span>';
+  $("#backBtn").hidden = !back;
+}
+function go(view, ficha){
+  state.view=view; state.ficha=ficha||null;
+  window.scrollTo(0,0);
+  render();
+}
+function render(){
+  document.querySelectorAll("nav.tabbar button").forEach(b=>{
+    const t=b.dataset.tab;
+    b.classList.toggle("on", t===state.view || (t==="home" && (state.view==="ficha"||state.view==="rutina")));
+  });
+  if(state.view==="home") vHome();
+  else if(state.view==="rutina") vRutina();
+  else if(state.view==="ficha") vFicha(state.ficha);
+  else if(state.view==="canales") vCanales();
+  else if(state.view==="alfabeto") vAlfabeto();
+  else if(state.view==="checklist") vChecklist();
+  else if(state.view==="ajustes") vAjustes();
+}
+
+$("#backBtn").onclick=()=>{
+  if(state.view==="ficha" && FICHAS[state.ficha] && FICHAS[state.ficha].prioridad===4) go("rutina");
+  else go("home");
+};
+document.querySelectorAll("nav.tabbar button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+$("#infoBtn").onclick=()=>{$("#infoModal").hidden=false;};
+$("#infoClose").onclick=()=>{$("#infoModal").hidden=true;};
+$("#infoModal").onclick=e=>{ if(e.target.id==="infoModal") $("#infoModal").hidden=true; };
+
+/* Service worker (funcionamiento offline al desplegar como PWA) */
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+}
+
+render();
+</script>
+</body>
+</html>
